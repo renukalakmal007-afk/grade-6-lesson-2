@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. ස්ථානීය අගය — 6 ශ්‍රේණිය ගණිතය</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e1b4b;
+      --muted: #475569;
+      --purple: #5b21b6;
+      --purple-dark: #3b0764;
+      --sky: #0284c7;
+      --soft-blue: #dbeafe;
+      --soft-purple: #ede9fe;
+      --border: #cbd5e1;
+      --ok: #15803d;
+      --bad: #b91c1c;
+    }
+    * { box-sizing: border-box; font-family: "Noto Sans Sinhala", system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+    header {
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple));
+      color: #fff;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2.25rem); }
+    header p { margin: 4px 0; opacity: 0.95; }
+
+    main { max-width: 980px; margin: 24px auto 44px; padding: 0 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(30, 27, 75, 0.06);
+    }
+
+    .lesson-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .lesson-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--soft-purple);
+      border: 2px solid var(--purple);
+      color: var(--purple);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .lesson-name {
+      background: #93c5fd;
+      color: var(--text);
+      padding: 6px 16px;
+      border-radius: 8px;
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+    .objectives {
+      background: var(--soft-blue);
+      border-left: 5px solid var(--sky);
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+    .objectives ul { margin: 8px 0; padding-left: 22px; }
+
+    h2 { margin: 0 0 10px; color: var(--purple); font-size: 1.25rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0; }
+    input[type="text"], input[type="number"], select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 1rem;
+    }
+    input[type="text"] { flex: 1 1 260px; }
+    input[type="number"] { width: 220px; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.96rem; }
+    th, td { border: 1px solid var(--border); padding: 9px; text-align: center; }
+    th { background: var(--soft-purple); color: var(--purple-dark); }
+
+    .period-box {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+    .digit-tiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .tile {
+      min-width: 68px;
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #fff;
+      text-align: center;
+      cursor: pointer;
+    }
+    .tile.selected { border-color: var(--purple); background: var(--soft-purple); }
+    .tile small { display: block; color: var(--muted); font-size: 0.78rem; }
+    .tile strong { font-size: 1.2rem; }
+
+    .btn {
+      background: var(--purple);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.secondary { background: #64748b; }
+    .btn.sky { background: var(--sky); }
+
+    .q-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fafaff;
+    }
+    .q-item p { margin: 0 0 8px; font-weight: 700; }
+    .q-item label { display: block; margin: 4px 0; cursor: pointer; }
+    .feedback { margin-top: 10px; font-weight: 700; }
+
+    footer {
+      text-align: center;
+      padding: 22px 16px;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>6 ශ්‍රේණිය ගණිතය — 2. ස්ථානීය අගය</h1>
+    <p>M.D.R.L.C.JAYASURIYA | Ke./Dehi/Walagamba Maha Vidyalaya Galapitamada</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="lesson-header">
+        <div class="lesson-badge">2</div>
+        <div class="lesson-name">ස්ථානීය අගය</div>
+      </div>
+      <div class="objectives">
+        <p style="margin:0;">මෙම පාඩම අධ්‍යයනය කිරීමෙන් ඔබට,</p>
+        <ul>
+          <li>පූර්ණ සංඛ්‍යාවක එක් එක් ඉලක්කම පිහිටන ස්ථානයට අදාළ ස්ථානීය අගය දැන ගැනීමට,</li>
+          <li>පූර්ණ සංඛ්‍යාවක එක් එක් ඉලක්කමෙන් නිරූපණය වන අගය දැන ගැනීමට සහ</li>
+          <li>බිලියන කලාපය තෙක් සංඛ්‍යා කියවීමට හා අකුරින් ලිවීමට</li>
+        </ul>
+        <p style="margin:0;">හැකියාව ලැබේ.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>1. ස්ථානීය අගය සහ නිරූපිත අගය විශ්ලේෂකය</h2>
+      <p>ඉලක්කම් 10ක් දක්වා පූර්ණ සංඛ්‍යාවක් ඇතුළත් කර එක් එක් ඉලක්කමේ ස්ථානය හා නිරූපිත අගය බලන්න:</p>
+      <div class="controls">
+        <input id="numInput" type="text" maxlength="10" value="4825193670" oninput="analyzeNumber()" placeholder="උදා: 4825193670" />
+        <button class="btn sky" onclick="randomBigNumber()">අහඹු සංඛ්‍යාවක්</button>
+        <button class="btn secondary" onclick="resetAnalyzer()">Reset</button>
+      </div>
+      <div id="periodSummary" class="period-box"></div>
+      <div id="placeTableWrap"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. ඉලක්කම් තෝරා ස්ථානීය අගය පරීක්ෂා කිරීම</h2>
+      <p>පහත ඉලක්කම් ටිකෙන් ඕනෑම එකක් click කර එහි ස්ථානීය අගය සහ නිරූපිත අගය බලන්න:</p>
+      <div id="digitTiles" class="digit-tiles"></div>
+      <div id="tileInfo" class="feedback"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. කලාප වෙන් කිරීම (බිලියන / මිලියන / දහස් / ඒකක)</h2>
+      <div class="controls">
+        <button class="btn" onclick="showGrouped('commas')">කොමා සමඟ වෙන් කරන්න</button>
+        <button class="btn sky" onclick="showGrouped('spaces')">කලාප අනුව වෙන් කරන්න</button>
+      </div>
+      <div id="groupedOut" class="period-box" style="font-size:1.15rem; font-weight:700;"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. ස්ථානීය අගයන්ගෙන් පූර්ණ සංඛ්‍යාව සෑදීම</h2>
+      <div class="controls">
+        <label>මිලියන: <input type="number" id="bMil" value="2" min="0" max="999" style="width:95px;" /></label>
+        <label>දහස්: <input type="number" id="bTho" value="345" min="0" max="999" style="width:95px;" /></label>
+        <label>ඒකක: <input type="number" id="bUni" value="678" min="0" max="999" style="width:95px;" /></label>
+        <button class="btn" onclick="buildFromParts()">සංඛ්‍යාව සාදන්න</button>
+      </div>
+      <div id="builtOut" class="feedback"></div>
+    </section>
+
+    <section class="card">
+      <h2>5. ව්‍යාප්ත ආකාර අභියෝගය</h2>
+      <p id="expPrompt"></p>
+      <div class="controls">
+        <input type="number" id="expGuess" placeholder="නිරූපිත අගය ලියන්න" />
+        <button class="btn" onclick="checkExpGuess()">පරීක්ෂා කරන්න</button>
+        <button class="btn sky" onclick="newExpRound()">අලුත් ප්‍රශ්නයක්</button>
+        <span id="expMsg" class="feedback"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>6. ස්ථානීය අගය — පුහුණු ප්‍රශ්නාවලිය</h2>
+
+      <div class="q-item">
+        <p>1. 7,450,120 සංඛ්‍යාවේ 4 ඉලක්කමේ ස්ථානීය අගය කුමක්ද?</p>
+        <label><input type="radio" name="q1" value="a"> සිය දහස්</label>
+        <label><input type="radio" name="q1" value="b"> දස දහස්</label>
+        <label><input type="radio" name="q1" value="c"> මිලියන</label>
+      </div>
+
+      <div class="q-item">
+        <p>2. 9,382,615 සංඛ්‍යාවේ 3 ඉලක්කමෙන් නිරූපණය වන අගය කුමක්ද?</p>
+        <label><input type="radio" name="q2" value="a"> 300,000</label>
+        <label><input type="radio" name="q2" value="b"> 30,000</label>
+        <label><input type="radio" name="q2" value="c"> 3,000,000</label>
+      </div>
+
+      <div class="q-item">
+        <p>3. බිලියන කලාපයට පෙර ඇති කලාපය කුමක්ද?</p>
+        <label><input type="radio" name="q3" value="a"> මිලියන කලාපය</label>
+        <label><input type="radio" name="q3" value="b"> දහස් කලාපය</label>
+        <label><input type="radio" name="q3" value="c"> ඒකක කලාපය</label>
+      </div>
+
+      <div class="q-item">
+        <p>4. 1,250,000,000 යන්නේ 1 ඉලක්කමේ ස්ථානය කුමක්ද?</p>
+        <label><input type="radio" name="q4" value="a"> බිලියන</label>
+        <label><input type="radio" name="q4" value="b"> මිලියන</label>
+        <label><input type="radio" name="q4" value="c"> දස මිලියන</label>
+      </div>
+
+      <div class="q-item">
+        <p>5. 60,000 + 5,000 + 400 + 20 + 9 යන්නෙන් සෑදෙන සංඛ්‍යාව කුමක්ද?</p>
+        <label><input type="radio" name="q5" value="a"> 65,429</label>
+        <label><input type="radio" name="q5" value="b"> 605,429</label>
+        <label><input type="radio" name="q5" value="c"> 65,049</label>
+      </div>
+
+      <div class="q-item">
+        <p>6. 8,004,000 සංඛ්‍යාවේ 4 ඉලක්කමෙන් නිරූපණය වන අගය කුමක්ද?</p>
+        <label><input type="radio" name="q6" value="a"> 4,000</label>
+        <label><input type="radio" name="q6" value="b"> 40,000</label>
+        <label><input type="radio" name="q6" value="c"> 400</label>
+      </div>
+
+      <div class="controls">
+        <button class="btn" onclick="checkQuiz()">ලකුණු බලන්න</button>
+        <button class="btn secondary" onclick="resetQuiz()">නැවත පුරවන්න</button>
+      </div>
+      <div id="quizMsg" class="feedback"></div>
+    </section>
+  </main>
+
+  <footer>
+    Created by M.D.R.L.C.JAYASURIYA | Ke./Dehi/Walagamba Maha Vidyalaya Galapitamada
+  </footer>
+
+  <script>
+    const places = [
+      'ඒකක', 'දස', 'සිය', 'දහස්', 'දස දහස්',
+      'සිය දහස්', 'මිලියන', 'දස මිලියන', 'සිය මිලියන', 'බිලියන'
+    ];
+
+    function getCleanDigits() {
+      return document.getElementById('numInput').value.replace(/\D/g, '');
+    }
+
+    function analyzeNumber() {
+      const raw = getCleanDigits();
+      const summary = document.getElementById('periodSummary');
+      const wrap = document.getElementById('placeTableWrap');
+      const tiles = document.getElementById('digitTiles');
+
+      if (!raw.length) {
+        summary.textContent = 'කරුණාකර පූර්ණ සංඛ්‍යාවක් ඇතුළත් කරන්න.';
+        wrap.innerHTML = '';
+        tiles.innerHTML = '';
+        return;
+      }
+
+      const n = BigInt(raw);
+      summary.innerHTML = `<strong>ඇතුළත් කළ සංඛ්‍යාව:</strong> ${n.toLocaleString('en-US')} &nbsp;|&nbsp; <strong>ඉලක්කම් ගණන:</strong> ${raw.length}`;
+
+      const rev = raw.split('').reverse();
+      let html = '<table><tr><th>ස්ථානය (දකුණේ සිට)</th><th>ස්ථානීය අගය</th><th>ඉලක්කම</th><th>නිරූපිත අගය</th></tr>';
+      rev.forEach((d, i) => {
+        const val = BigInt(d) * (10n ** BigInt(i));
+        html += `<tr><td>${i + 1}</td><td>${places[i] || ''}</td><td><strong>${d}</strong></td><td>${val.toLocaleString('en-US')}</td></tr>`;
+      });
+      html += '</table>';
+      wrap.innerHTML = html;
+
+      tiles.innerHTML = '';
+      raw.split('').forEach((d, idx) => {
+        const power = raw.length - 1 - idx;
+        const val = BigInt(d) * (10n ** BigInt(power));
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tile';
+        btn.innerHTML = `<small>${places[power] || ''}</small><strong>${d}</strong>`;
+        btn.onclick = () => {
+          document.querySelectorAll('.tile').forEach(t => t.classList.remove('selected'));
+          btn.classList.add('selected');
+          document.getElementById('tileInfo').textContent =
+            `"${d}" ඉලක්කමේ ස්ථානීය අගය: ${places[power] || ''} | නිරූපිත අගය: ${val.toLocaleString('en-US')}`;
+        };
+        tiles.appendChild(btn);
+      });
+
+      showGrouped('commas');
+    }
+
+    function randomBigNumber() {
+      const len = Math.floor(Math.random() * 5) + 6;
+      let s = String(Math.floor(Math.random() * 9) + 1);
+      for (let i = 1; i < len; i++) s += Math.floor(Math.random() * 10);
+      document.getElementById('numInput').value = s;
+      document.getElementById('tileInfo').textContent = '';
+      analyzeNumber();
+    }
+
+    function resetAnalyzer() {
+      document.getElementById('numInput').value = '4825193670';
+      document.getElementById('tileInfo').textContent = '';
+      analyzeNumber();
+    }
+
+    function showGrouped(mode) {
+      const raw = getCleanDigits();
+      if (!raw.length) return;
+      const n = BigInt(raw);
+      const out = document.getElementById('groupedOut');
+      if (mode === 'commas') {
+        out.textContent = `කොමා ආකාරය: ${n.toLocaleString('en-US')}`;
+      } else {
+        const parts = raw.replace(/\B(?=(\d{3})+(?!\d))/g, '  |  ');
+        out.textContent = `කලාප අනුව: ${parts}`;
+      }
+    }
+
+    function buildFromParts() {
+      const mil = BigInt(+document.getElementById('bMil').value || 0);
+      const tho = BigInt(+document.getElementById('bTho').value || 0);
+      const uni = BigInt(+document.getElementById('bUni').value || 0);
+      const total = mil * 1000000n + tho * 1000n + uni;
+      document.getElementById('builtOut').textContent = `සෑදෙන සංඛ්‍යාව: ${total.toLocaleString('en-US')}`;
+    }
+
+    let expAnswer = 0;
+    function newExpRound() {
+      const base = Math.floor(Math.random() * 9) + 1;
+      const zeros = Math.floor(Math.random() * 6) + 2;
+      expAnswer = base * (10 ** zeros);
+      const fullNum = expAnswer + Math.floor(Math.random() * 900) + 10;
+      document.getElementById('expPrompt').textContent =
+        `${fullNum.toLocaleString('en-US')} සංඛ්‍යාවේ "${base}" ඉලක්කමෙන් නිරූපණය වන අගය කුමක්ද?`;
+      document.getElementById('expGuess').value = '';
+      document.getElementById('expMsg').textContent = '';
+    }
+    function checkExpGuess() {
+      const val = +document.getElementById('expGuess').value;
+      const msg = document.getElementById('expMsg');
+      if (val === expAnswer) {
+        msg.style.color = 'var(--ok)';
+        msg.textContent = `නිවැරදියි! ${expAnswer.toLocaleString('en-US')}`;
+      } else {
+        msg.style.color = 'var(--bad)';
+        msg.textContent = `වැරදියි — නිවැරදි අගය ${expAnswer.toLocaleString('en-US')}`;
+      }
+    }
+
+    function checkQuiz() {
+      const key = { q1: 'a', q2: 'a', q3: 'a', q4: 'a', q5: 'a', q6: 'a' };
+      let score = 0;
+      Object.keys(key).forEach(k => {
+        const picked = document.querySelector(`input[name="${k}"]:checked`);
+        if (picked && picked.value === key[k]) score++;
+      });
+      const msg = document.getElementById('quizMsg');
+      msg.style.color = score >= 4 ? 'var(--ok)' : 'var(--bad)';
+      msg.textContent = `ඔබේ ලකුණු: ${score} / 6`;
+    }
+    function resetQuiz() {
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      document.getElementById('quizMsg').textContent = '';
+    }
+
+    analyzeNumber();
+    buildFromParts();
+    newExpRound();
+  </script>
+</body>
+</html>
